@@ -24,7 +24,8 @@ public class EmailParser
          To = message.To.ToString(),
          ReplyTo = message.ReplyTo.ToString(),
          MessageId = message.MessageId ?? string.Empty,
-         TextBody = message.TextBody ?? string.Empty
+         TextBody = message.TextBody ?? string.Empty,
+         HtmlBody = message.HtmlBody ?? string.Empty
       };
 
 

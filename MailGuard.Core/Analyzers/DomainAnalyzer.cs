@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Mail;
 using MailGuard.Core.Models;
-using Org.BouncyCastle.Pqc.Crypto.Lms;
 
 namespace MailGuard.Core.Analyzers;
 
