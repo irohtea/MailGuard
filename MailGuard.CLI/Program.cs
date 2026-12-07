@@ -94,6 +94,12 @@ var domainResults = domainAnalyzer.Analyze(email);
 // Analyze the header information.
 var headerAnalyzer = new HeaderAnalyzer();
 var headerResults = headerAnalyzer.Analyze(email);
+//extracted links
+var urlExtractor = new UrlExtractor();
+var extractedUrls = urlExtractor.Extract(email);
+//Analyze links
+var urlAnalyzer = new UrlAnalyzer();
+var urlResults = urlAnalyzer.Analyze(extractedUrls);
 // Display sender analysis results.
 Console.WriteLine();
 Console.WriteLine("========== SENDER ANALYSIS ==========");
@@ -147,6 +153,36 @@ else
       Console.WriteLine($"Description: {result.Description}");
       Console.WriteLine($"Risk level: {result.RiskLevel}");
       Console.WriteLine($"Risk score: {result.Score}");
+      Console.WriteLine();
+   }
+}
+
+Console.WriteLine("\n=== URL ANALYSIS ===");
+
+if (extractedUrls.Count == 0)
+{
+   Console.WriteLine("No links found in this email.");
+}
+else
+{
+   foreach (var url in extractedUrls)
+   {
+      Console.WriteLine($"Found URL: {url}");
+   }
+}
+Console.WriteLine("\n=== URL SECURITY ANALYSIS ===");
+
+if (urlResults.Count == 0)
+{
+   Console.WriteLine("No suspicious URL characteristics detected.");
+}
+else
+{
+   foreach (var result in urlResults)
+   {
+      Console.WriteLine($"[{result.RiskLevel}] {result.Title}");
+      Console.WriteLine($"Description: {result.Description}");
+      Console.WriteLine($"Score: {result.Score}");
       Console.WriteLine();
    }
 }
