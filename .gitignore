@@ -1,0 +1,10 @@
+# .NET build files
+**/bin/
+**/obj/
+
+# IDE files
+.vs/
+.idea/
+
+# Test emails
+TestData/

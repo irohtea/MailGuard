@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MailGuard.CLI/MailGuard.CLI.csproj" />
+  <Project Path="MailGuard.Core/MailGuard.Core.csproj" />
+  <Project Path="MailGuard.Tests/MailGuard.Tests.csproj" />
+</Solution>
